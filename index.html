@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>藥師瑞瑞｜穩定血糖・逆轉胰島素阻抗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A1A1A;
+    --ink-soft: #4A4A48;
+    --bg: #FAFAF8;
+    --brand: #53B0F5;
+    --brand-deep: #2E8FDB;
+    --card-tint: #EAF4FE;
+    --line: #E4E1D8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 56px 0 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle at 50% 50%, rgba(83,176,245,0.35), rgba(83,176,245,0.08) 55%, transparent 75%);
+    filter: blur(10px);
+    animation: breathe 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    50% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob { animation: none; }
+  }
+
+  .avatar-ring {
+    position: relative;
+    z-index: 1;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand), #9ED4FA);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .eyebrow {
+    position: relative;
+    z-index: 1;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--brand-deep);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .tagline {
+    position: relative;
+    z-index: 1;
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  /* Section labels */
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin: 36px 0 12px;
+    padding-left: 2px;
+  }
+
+  .section-label:first-of-type { margin-top: 8px; }
+
+  /* Cards / buttons */
+  .card {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .card:hover, .card:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(83,176,245,0.16);
+    border-color: var(--brand);
+    outline: none;
+  }
+
+  .card.primary {
+    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .card.primary .card-sub { color: rgba(255,255,255,0.85); }
+  .card.primary .card-title { color: #fff; }
+
+  .card.tint {
+    background: var(--card-tint);
+    border-color: transparent;
+  }
+
+  .card-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .card-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .card-body { flex: 1; min-width: 0; }
+
+  .card-title {
+    font-weight: 700;
+    font-size: 15.5px;
+    margin: 0 0 3px;
+  }
+
+  .card-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .card-arrow {
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--brand-deep);
+  }
+
+  /* Challenge sub-list */
+  .challenge-group {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 6px;
+    margin-bottom: 10px;
+  }
+
+  .challenge-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 12px 14px;
+    border-radius: 12px;
+    transition: background 0.15s ease;
+  }
+
+  .challenge-item:hover { background: var(--card-tint); }
+
+  .challenge-day {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--card-tint);
+    color: var(--brand-deep);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .challenge-text {
+    font-size: 14px;
+    flex: 1;
+  }
+
+  .challenge-item.summary .challenge-day {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .challenge-item.summary .challenge-text { font-weight: 700; }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 12px;
+    color: #9C9A90;
+  }
+
+  .footer a { color: var(--brand-deep); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="blob"></div>
+    <div class="avatar-ring">瑞</div>
+    <div class="eyebrow">藥師 × 控糖實測者</div>
+    <h1>不是妳不夠努力<br>是身體的邏輯不一樣</h1>
+    <p class="tagline">想穩定血糖、逆轉胰島素阻抗，卻不知道從哪裡開始？我用藥師專業＋親身實測，陪妳找到下一步——尤其是多囊女生，這個機制更需要懂。</p>
+  </div>
+
+  <div class="section-label">先從這裡開始</div>
+
+  <a class="card primary" href="https://line.me/ti/g2/c-YubtMzsvTXouiCVqN7JCqhOqN0V7FLKrpb9w?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">
+    <div class="card-row">
+      <div class="card-icon">📊</div>
+      <div class="card-body">
+        <p class="card-title">免費索取｜控糖必懂的血糖數據整理</p>
+        <p class="card-sub">我親自實測的真實數據，多囊女生尤其該懂這件事</p>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+  </a>
+
+  <div class="section-label">6天控糖挑戰・跟著我一起做</div>
+
+  <div class="challenge-group">
+    <a class="challenge-item" href="https://www.instagram.com/reel/DT0JtD5E1uf/?igsh=MTcxenZ0c29vaWo1OQ==" target="_blank" rel="noopener">
+      <div class="challenge-day">前導</div>
+      <div class="challenge-text">為什麼要做這個挑戰？</div>
+    </a>
+    <a class="challenge-item" href="https://www.instagram.com/reel/DT9GX5Ej-Mv/?igsh=MWthODNrdG9tNnRhZQ==" target="_blank" rel="noopener">
+      <div class="challenge-day">01</div>
+      <div class="challenge-text">每餐加一拳頭蔬菜</div>
+    </a>
+    <a class="challenge-item" href="https://www.instagram.com/reel/DT_q2-pk2C2/?igsh=cjZwZ21venR5MjBz" target="_blank" rel="noopener">
+      <div class="challenge-day">02</div>
+      <div class="challenge-text">每餐加蛋白質（無糖豆漿也可以）</div>
+    </a>
+    <a class="challenge-item" href="https://www.instagram.com/reel/DUCMnsOkzj9/?igsh=MXBkZ2RzajYxc3IyMg==" target="_blank" rel="noopener">
+      <div class="challenge-day">03</div>
+      <div class="challenge-text">前五口不吃飯，先吃菜</div>
+    </a>
+    <a class="challenge-item" href="https://www.instagram.com/p/DUE2sxBEwd8/?igsh=MWw2NmdqaGY5eHBpcg==" target="_blank" rel="noopener">
+      <div class="challenge-day">04</div>
+      <div class="challenge-text">餐後散步，血糖差很多</div>
+    </a>
+    <a class="challenge-item" href="https://www.instagram.com/reel/DUIe-gKkxp1/?igsh=MTEwbGo2bXV2bDIzMQ==" target="_blank" rel="noopener">
+      <div class="challenge-day">05</div>
+      <div class="challenge-text">餐前加蘋果醋，效果最有感</div>
+    </a>
+    <a class="challenge-item" href="https://www.instagram.com/p/DUQfi80k_rC/?img_index=2&igsh=ZXlnajgzYzQ3dG14" target="_blank" rel="noopener">
+      <div class="challenge-day">06</div>
+      <div class="challenge-text">早餐血糖波動最劇烈，我這樣吃</div>
+    </a>
+    <a class="challenge-item summary" href="#" target="_blank" rel="noopener">
+      <div class="challenge-day">總結</div>
+      <div class="challenge-text">6天之後，這些習慣我每天都在做（即將推出）</div>
+    </a>
+  </div>
+
+  <div class="section-label">持續陪妳的地方</div>
+
+  <a class="card primary" href="https://line.me/ti/g2/c-YubtMzsvTXouiCVqN7JCqhOqN0V7FLKrpb9w?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">
+    <div class="card-row">
+      <div class="card-icon">💬</div>
+      <div class="card-body">
+        <p class="card-title">加入 LINE 社群</p>
+        <p class="card-sub">多囊控糖・體重・經期，問問題我會陪妳</p>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+  </a>
+
+  <a class="card tint" href="https://portaly.cc/rerepharm/product/8NT2TRKAObnDYgxG2dVj" target="_blank" rel="noopener">
+    <div class="card-row">
+      <div class="card-icon">📓</div>
+      <div class="card-body">
+        <p class="card-title">控糖減重筆記</p>
+        <p class="card-sub">完整整理版，多囊女生的實戰方法，NT.680</p>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+  </a>
+
+  <div class="section-label">關於產品</div>
+
+  <a class="card tint" href="https://line.me/ti/g2/c-YubtMzsvTXouiCVqN7JCqhOqN0V7FLKrpb9w?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">
+    <div class="card-row">
+      <div class="card-icon">🍎</div>
+      <div class="card-body">
+        <p class="card-title">蘋果醋肌醇粉｜即將推出</p>
+        <p class="card-sub">給多囊女生的賀爾蒙調理配方，搶先了解</p>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+  </a>
+
+  <a class="card" href="https://www.rereshop.tw" target="_blank" rel="noopener">
+    <div class="card-row">
+      <div class="card-icon">🛍️</div>
+      <div class="card-body">
+        <p class="card-title">官方商店</p>
+        <p class="card-sub">平穩N醋・其他選品</p>
+      </div>
+      <div class="card-arrow">→</div>
+    </div>
+  </a>
+
+  <div class="footer">
+    <p>@pcos.rere.pharm ｜ <a href="#">rereshop.tw</a></p>
+  </div>
+
+</div>
+</body>
+</html>
