@@ -1,374 +1,265 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>藥師瑞瑞｜穩定血糖・逆轉胰島素阻抗</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>逆轉胰島素阻抗．控糖減脂實戰指南</title>
 <style>
-  :root {
-    --ink: #1A1A1A;
-    --ink-soft: #4A4A48;
-    --bg: #FAFAF8;
-    --brand: #53B0F5;
-    --brand-deep: #2E8FDB;
-    --card-tint: #EAF4FE;
-    --line: #E4E1D8;
-  }
-
-  * { box-sizing: border-box; }
-
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap');
+  body { font-family:'Noto Sans TC', sans-serif; }
   html { scroll-behavior: smooth; }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Noto Sans TC', sans-serif;
-    font-weight: 400;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .wrap {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 0 24px 80px;
-    position: relative;
-  }
-
-  /* Hero */
-  .hero {
-    position: relative;
-    padding: 56px 0 40px;
-    text-align: center;
-    overflow: hidden;
-  }
-
-  .blob {
-    position: absolute;
-    top: -120px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 420px;
-    height: 420px;
-    background: radial-gradient(circle at 50% 50%, rgba(83,176,245,0.35), rgba(83,176,245,0.08) 55%, transparent 75%);
-    filter: blur(10px);
-    animation: breathe 8s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  @keyframes breathe {
-    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
-    50% { transform: translateX(-50%) scale(1.12); opacity: 1; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .blob { animation: none; }
-  }
-
-  .avatar-ring {
-    position: relative;
-    z-index: 1;
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--brand), #9ED4FA);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Noto Serif TC', serif;
-    font-size: 34px;
-    font-weight: 700;
-    color: #fff;
-  }
-
-  .eyebrow {
-    position: relative;
-    z-index: 1;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    color: var(--brand-deep);
-    font-weight: 500;
-    margin-bottom: 10px;
-  }
-
-  h1 {
-    position: relative;
-    z-index: 1;
-    font-family: 'Noto Serif TC', serif;
-    font-size: 26px;
-    font-weight: 700;
-    margin: 0 0 12px;
-    letter-spacing: 0.02em;
-  }
-
-  .tagline {
-    position: relative;
-    z-index: 1;
-    font-size: 15px;
-    color: var(--ink-soft);
-    max-width: 320px;
-    margin: 0 auto;
-  }
-
-  /* Section labels */
-  .section-label {
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    color: var(--ink-soft);
-    font-weight: 500;
-    margin: 36px 0 12px;
-    padding-left: 2px;
-  }
-
-  .section-label:first-of-type { margin-top: 8px; }
-
-  /* Cards / buttons */
-  .card {
-    display: block;
-    text-decoration: none;
-    color: var(--ink);
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 10px;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-
-  .card:hover, .card:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(83,176,245,0.16);
-    border-color: var(--brand);
-    outline: none;
-  }
-
-  .card.primary {
-    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
-    border-color: transparent;
-    color: #fff;
-  }
-
-  .card.primary .card-sub { color: rgba(255,255,255,0.85); }
-  .card.primary .card-title { color: #fff; }
-
-  .card.tint {
-    background: var(--card-tint);
-    border-color: transparent;
-  }
-
-  .card-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .card-icon {
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
-
-  .card-body { flex: 1; min-width: 0; }
-
-  .card-title {
-    font-weight: 700;
-    font-size: 15.5px;
-    margin: 0 0 3px;
-  }
-
-  .card-sub {
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin: 0;
-  }
-
-  .card-arrow {
-    flex-shrink: 0;
-    font-size: 16px;
-    color: var(--brand-deep);
-  }
-
-  /* Challenge sub-list */
-  .challenge-group {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 6px;
-    margin-bottom: 10px;
-  }
-
-  .challenge-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: var(--ink);
-    padding: 12px 14px;
-    border-radius: 12px;
-    transition: background 0.15s ease;
-  }
-
-  .challenge-item:hover { background: var(--card-tint); }
-
-  .challenge-day {
-    flex-shrink: 0;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--card-tint);
-    color: var(--brand-deep);
-    font-size: 12px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .challenge-text {
-    font-size: 14px;
-    flex: 1;
-  }
-
-  .challenge-item.summary .challenge-day {
-    background: var(--brand);
-    color: #fff;
-  }
-
-  .challenge-item.summary .challenge-text { font-weight: 700; }
-
-  /* Footer */
-  .footer {
-    margin-top: 48px;
-    text-align: center;
-    font-size: 12px;
-    color: #9C9A90;
-  }
-
-  .footer a { color: var(--brand-deep); text-decoration: none; }
+</style>
+<!-- Tailwind pre-compiled at build time (no CDN, no runtime JIT) -->
+<style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.flex{display:flex}.h-5{height:1.25rem}.w-5{width:1.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-4{gap:1rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.border{border-width:1px}.border-2{border-width:2px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-brandred{--tw-border-opacity:1;border-color:rgb(231 111 98/var(--tw-border-opacity,1))}.border-ink{--tw-border-opacity:1;border-color:rgb(22 24 28/var(--tw-border-opacity,1))}.border-ink\/10{border-color:rgba(22,24,28,.1)}.border-ink\/20{border-color:rgba(22,24,28,.2)}.border-ink\/30{border-color:rgba(22,24,28,.3)}.bg-brandblue\/30{background-color:rgba(83,172,240,.3)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(22 24 28/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(250 251 252/var(--tw-bg-opacity,1))}.px-1{padding-left:.25rem;padding-right:.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-12{padding-bottom:3rem}.pl-4{padding-left:1rem}.pt-10{padding-top:2.5rem}.pt-16{padding-top:4rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-serif{font-family:"Noto Serif TC",serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.text-brandblue{--tw-text-opacity:1;color:rgb(83 172 240/var(--tw-text-opacity,1))}.text-brandred{--tw-text-opacity:1;color:rgb(231 111 98/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(22 24 28/var(--tw-text-opacity,1))}.text-inksoft{--tw-text-opacity:1;color:rgb(74 85 104/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-ink:hover{--tw-border-opacity:1;border-color:rgb(22 24 28/var(--tw-border-opacity,1))}@media (min-width:768px){.md\:px-16{padding-left:4rem;padding-right:4rem}.md\:py-20{padding-top:5rem;padding-bottom:5rem}.md\:pb-16{padding-bottom:4rem}.md\:pt-24{padding-top:6rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-5xl{font-size:3rem;line-height:1}}
 </style>
 </head>
-<body>
-<div class="wrap">
-
-  <div class="hero">
-    <div class="blob"></div>
-    <div class="avatar-ring">瑞</div>
-    <div class="eyebrow">藥師 × 控糖實測者</div>
-    <h1>不是妳不夠努力<br>是身體的邏輯不一樣</h1>
-    <p class="tagline">想穩定血糖、逆轉胰島素阻抗，卻不知道從哪裡開始？我用藥師專業＋親身實測，陪妳找到下一步——尤其是多囊女生，這個機制更需要懂。</p>
+<body class="bg-paper text-ink antialiased">
+ 
+<!-- ============ HERO (text only, no image, no video) ============ -->
+<section class="px-6 pt-16 pb-12 md:px-16 md:pt-24 md:pb-16 max-w-2xl mx-auto">
+  <h1 class="font-serif font-black text-4xl md:text-5xl text-ink leading-tight mb-6">
+    7天有感！<br/>代謝重啟．減脂實戰地圖
+  </h1>
+  <p class="text-xl md:text-2xl text-ink font-bold leading-relaxed mb-4">
+    <span class="bg-brandblue/30 px-1">穩定血糖，就能破解胰島素阻抗</span>
+  </p>
+  <p class="text-base text-inksoft leading-relaxed">藥師親授，從根源控糖的科學攻略</p>
+</section>
+ 
+<!-- ============ SELF-CHECK ============ -->
+<section class="px-6 py-16 md:px-16 md:py-20 max-w-2xl mx-auto border-t border-ink/10">
+  <h2 class="font-serif font-black text-2xl md:text-3xl text-ink mb-2">等等！先花 3 秒檢測</h2>
+  <p class="text-base text-inksoft mb-8">請誠實勾選，你的身體「阻抗」了嗎？</p>
+  <div id="checklistItems"></div>
+  <div id="checklistResult" class="mt-6"></div>
+</section>
+ 
+<!-- ============ FAT LOGIC ============ -->
+<section class="px-6 py-16 md:px-16 md:py-20 max-w-2xl mx-auto border-t border-ink/10">
+  <span class="text-xs font-bold text-brandred tracking-wider">關鍵連結</span>
+  <h2 class="font-serif font-black text-2xl md:text-3xl text-ink mt-3 mb-8 leading-relaxed">這跟變胖有什麼關係？</h2>
+  <div class="space-y-6">
+    <p class="text-lg font-bold text-ink leading-relaxed">
+      壞消息是：胰島素也是<span class="bg-brandblue/30 px-1">「囤脂荷爾蒙」</span>。
+    </p>
+    <p class="text-base text-inksoft leading-relaxed">
+      當血液裡充滿了過量的胰島素（為了開門），身體就會判定現在能量過剩，強制把熱量轉存成脂肪。
+    </p>
+    <p class="text-lg font-bold text-ink leading-relaxed border-t border-ink/10 pt-6">
+      這就是為什麼你吃得不多，卻還是瘦不下來的原因！
+    </p>
   </div>
-
-  <div class="section-label">先從這裡開始</div>
-
-  <a class="card primary" href="https://line.me/ti/g2/c-YubtMzsvTXouiCVqN7JCqhOqN0V7FLKrpb9w?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">
-    <div class="card-row">
-      <div class="card-icon">📊</div>
-      <div class="card-body">
-        <p class="card-title">免費索取｜控糖必懂的血糖數據整理</p>
-        <p class="card-sub">我親自實測的真實數據，多囊女生尤其該懂這件事</p>
+</section>
+ 
+<!-- ============ CONCEPT CORRECTION ============ -->
+<section class="px-6 py-16 md:px-16 md:py-20 max-w-2xl mx-auto border-t border-ink/10">
+  <span class="text-xs font-bold text-brandred tracking-wider">觀念校正</span>
+  <h2 class="font-serif font-black text-2xl md:text-3xl text-ink mt-3 mb-8 leading-relaxed">
+    其實，這不是你的錯，是 <span class="bg-brandblue/30 px-1">胰島素阻抗</span> 在作怪。
+  </h2>
+  <div class="space-y-4 mb-10">
+    <div class="font-bold text-ink text-lg">什麼是胰島素阻抗？</div>
+    <p class="text-base text-inksoft leading-relaxed">胰島素就像一把「鑰匙」，能開啟細胞的門鎖，讓血液裡的葡萄糖進入細胞製造能量。</p>
+    <p class="text-base text-inksoft leading-relaxed">當身體出現「阻抗」，就像鎖頭生鏽了，鑰匙轉不動。身體為了強行開門，只好代償性分泌更多胰島素。</p>
+  </div>
+  <div class="border-t border-ink/10 pt-8">
+    <h3 class="font-bold text-ink text-lg mb-2">你是不是常責怪自己意志力不足？</h3>
+    <p class="text-base text-inksoft italic mb-6">「為什麼別人吃不胖，我喝水都會胖？」</p>
+    <div>
+      <div class="border-l-2 border-brandred pl-4 py-2">
+        <div class="font-bold text-ink">身體以為你很餓</div>
+        <p class="text-sm text-inksoft">因為細胞沒吃到能量。</p>
       </div>
-      <div class="card-arrow">→</div>
+      <div class="border-l-2 border-brandred pl-4 py-2 mt-4">
+        <div class="font-bold text-ink">糖分全變脂肪</div>
+        <p class="text-sm text-inksoft">多餘的糖直接堆在肚子。</p>
+      </div>
+      <div class="border-l-2 border-brandred pl-4 py-2 mt-4">
+        <div class="font-bold text-ink">惡性循環</div>
+        <p class="text-sm text-inksoft">越餓越吃 ➡越吃越胖。</p>
+      </div>
     </div>
-  </a>
-
-  <div class="section-label">6天控糖挑戰・跟著我一起做</div>
-
-  <div class="challenge-group">
-    <a class="challenge-item" href="https://www.instagram.com/reel/DT0JtD5E1uf/?igsh=MTcxenZ0c29vaWo1OQ==" target="_blank" rel="noopener">
-      <div class="challenge-day">前導</div>
-      <div class="challenge-text">為什麼要做這個挑戰？</div>
+  </div>
+</section>
+ 
+<!-- ============ ACTION TIPS (each paired with its demo video) ============ -->
+<section class="px-6 py-16 md:px-16 md:py-20 max-w-2xl mx-auto border-t border-ink/10">
+  <h2 class="font-serif font-black text-2xl md:text-3xl text-ink mb-8">現在開始練習控糖，啟動代謝</h2>
+  <div id="actionTips"></div>
+</section>
+ 
+<!-- ============ RESEARCH ============ -->
+<section class="px-6 py-16 md:px-16 md:py-20 max-w-2xl mx-auto border-t border-ink/10">
+  <span class="text-xs font-bold text-brandblue tracking-wider">2025 最新科研數據</span>
+  <h2 class="font-serif font-black text-2xl md:text-3xl text-ink mt-3 mb-2 leading-snug">加入蘋果醋，控糖更簡單</h2>
+  <p class="text-base font-bold text-ink mb-8">天然的「穩糖守門員」，餐前一杯，讓大餐不囤積</p>
+  <p class="text-sm text-inksoft leading-relaxed mb-8">
+    <span class="font-bold text-ink">科學證實：</span> 醋酸能像「煞車」一樣延緩澱粉分解，減少餐後血糖飆升幅度。2025 年權威期刊最新研究更發現驚人數據：
+  </p>
+  <div class="space-y-6">
+    <div class="border-t border-ink/10 pt-6">
+      <h4 class="font-bold text-ink text-base mb-2">📉 糖化血紅蛋白 (HbA1c) 下降 <span class="bg-brandblue/30 px-1">1.53%</span></h4>
+      <p class="text-sm text-inksoft leading-relaxed">這是過去 2-3 個月血糖控制的成績單。下降 1.53% 代表您的血糖長期處於更穩定的綠燈區。</p>
+    </div>
+    <div class="border-t border-ink/10 pt-6">
+      <h4 class="font-bold text-ink text-base mb-2">📉 空腹血糖 (FBS) 下降 <span class="bg-brandblue/30 px-1">21.9 mg/dL</span></h4>
+      <p class="text-sm text-inksoft leading-relaxed">每天攝取 10mL 以上，連續 8 週，空腹血糖顯著改善，讓身體更容易切換回燃脂模式。</p>
+    </div>
+    <div class="border-t border-ink/10 pt-6">
+      <h4 class="font-bold text-ink text-base mb-2">🎁 加碼紅利：血管大掃除</h4>
+      <p class="text-sm text-inksoft leading-relaxed">研究發現還能幫助降低總膽固醇與三酸甘油酯，並提升好膽固醇 (HDL)，一次照顧血糖與血脂。</p>
+    </div>
+  </div>
+  <div class="mt-8 text-xs text-inksoft font-mono">PMID: 39949546; PMCID: PMC11821484.</div>
+</section>
+ 
+<!-- ============ PERSONAL STORY ============ -->
+<section class="px-6 py-16 md:px-16 md:py-20 max-w-2xl mx-auto border-t border-ink/10">
+  <span class="text-xs font-bold text-brandred tracking-wider">瑞瑞藥師的故事</span>
+  <h2 class="font-serif font-black text-2xl md:text-3xl text-ink mt-3 mb-8">我也走過這一段</h2>
+  <div class="space-y-5">
+    <p class="text-base text-inksoft leading-relaxed">國中的時候，我就有多囊（PCOS，現在改稱PMOS）的相關症狀，一直到大學才被醫師確診。</p>
+    <p class="text-base text-inksoft leading-relaxed">那之後，減重這條路我反覆失敗了好幾次。168斷食、少吃多動、極端飲食、中藥、瘦瘦針，我都試過，但每一次都覺得好餓、很難忍耐撐下去。</p>
+    <p class="text-base text-inksoft leading-relaxed">後來我才發現，自己有<span class="bg-brandblue/30 px-1">胰島素阻抗</span>——問題從來不是「吃得不夠少」，而是要學會怎麼穩定血糖、修復胰島素的分泌機制。當身體的機制對了，我可以吃得有飽足感，同時還是瘦得下來。</p>
+    <p class="text-base text-inksoft leading-relaxed">靠著控糖飲食的習慣，我從<span class="bg-brandblue/30 px-1">72公斤瘦到60公斤</span>，維持期已經進入第3年，沒有復胖過。</p>
+    <p class="text-base text-inksoft leading-relaxed">現在的我，是跟多囊和平共處——不是「治癒」，而是學會怎麼跟自己的身體相處。</p>
+  </div>
+</section>
+ 
+<!-- ============ NEXT STEP CTA (LINE) ============ -->
+<section id="cta" class="px-6 py-16 md:px-16 md:py-20 max-w-2xl mx-auto border-t border-ink/10">
+  <span class="text-xs font-bold text-brandred tracking-wider">額外的選擇</span>
+  <h2 class="font-serif font-black text-2xl md:text-3xl text-ink mt-3 mb-8 leading-relaxed">
+    如果妳想要有人陪著一起走
+  </h2>
+  <div class="space-y-4 mb-10">
+    <p class="text-base text-inksoft leading-relaxed">這份攻略妳已經拿到了，以下都不是必要的下一步，只是如果妳想要的話：</p>
+  </div>
+  <div class="space-y-3">
+    <a href="https://lin.ee/Q8TvnrW" target="_blank" rel="noopener noreferrer"
+       class="flex items-center justify-between border border-ink/20 px-6 py-4 hover:border-ink transition">
+      <span class="font-bold text-ink">加入官方LINE，之後會分享更多實際做法</span>
+      <span class="text-brandred font-bold">加入 →</span>
     </a>
-    <a class="challenge-item" href="https://www.instagram.com/reel/DT9GX5Ej-Mv/?igsh=MWthODNrdG9tNnRhZQ==" target="_blank" rel="noopener">
-      <div class="challenge-day">01</div>
-      <div class="challenge-text">每餐加一拳頭蔬菜</div>
-    </a>
-    <a class="challenge-item" href="https://www.instagram.com/reel/DT_q2-pk2C2/?igsh=cjZwZ21venR5MjBz" target="_blank" rel="noopener">
-      <div class="challenge-day">02</div>
-      <div class="challenge-text">每餐加蛋白質（無糖豆漿也可以）</div>
-    </a>
-    <a class="challenge-item" href="https://www.instagram.com/reel/DUCMnsOkzj9/?igsh=MXBkZ2RzajYxc3IyMg==" target="_blank" rel="noopener">
-      <div class="challenge-day">03</div>
-      <div class="challenge-text">前五口不吃飯，先吃菜</div>
-    </a>
-    <a class="challenge-item" href="https://www.instagram.com/p/DUE2sxBEwd8/?igsh=MWw2NmdqaGY5eHBpcg==" target="_blank" rel="noopener">
-      <div class="challenge-day">04</div>
-      <div class="challenge-text">餐後散步，血糖差很多</div>
-    </a>
-    <a class="challenge-item" href="https://www.instagram.com/reel/DUIe-gKkxp1/?igsh=MTEwbGo2bXV2bDIzMQ==" target="_blank" rel="noopener">
-      <div class="challenge-day">05</div>
-      <div class="challenge-text">餐前加蘋果醋，效果最有感</div>
-    </a>
-    <a class="challenge-item" href="https://www.instagram.com/p/DUQfi80k_rC/?img_index=2&igsh=ZXlnajgzYzQ3dG14" target="_blank" rel="noopener">
-      <div class="challenge-day">06</div>
-      <div class="challenge-text">早餐血糖波動最劇烈，我這樣吃</div>
-    </a>
-    <a class="challenge-item summary" href="#" target="_blank" rel="noopener">
-      <div class="challenge-day">總結</div>
-      <div class="challenge-text">6天之後，這些習慣我每天都在做（即將推出）</div>
+    <a href="https://line.me/ti/g2/c-YubtMzsvTXouiCVqN7JCqhOqN0V7FLKrpb9w?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer"
+       class="flex items-center justify-between border border-ink/20 px-6 py-4 hover:border-ink transition">
+      <span class="font-bold text-ink">如果妳是多囊女生，加入互助社群（通關密語：3399）</span>
+      <span class="text-brandred font-bold">加入 →</span>
     </a>
   </div>
-
-  <div class="section-label">持續陪妳的地方</div>
-
-  <a class="card primary" href="https://line.me/ti/g2/c-YubtMzsvTXouiCVqN7JCqhOqN0V7FLKrpb9w?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">
-    <div class="card-row">
-      <div class="card-icon">💬</div>
-      <div class="card-body">
-        <p class="card-title">加入 LINE 社群</p>
-        <p class="card-sub">多囊控糖・體重・經期，問問題我會陪妳</p>
+</section>
+ 
+<div class="text-center text-xs text-inksoft py-10">瑞瑞藥師 關心您的代謝健康</div>
+ 
+<script>
+/* ---------------- data (reused verbatim from the guide) ---------------- */
+const REELS = {
+  day1: 'https://www.instagram.com/reel/DT9GX5Ej-Mv/',
+  day2: 'https://www.instagram.com/reel/DT_q2-pk2C2/',
+  day3: 'https://www.instagram.com/reel/DUCMnsOkzj9/',
+  day4: 'https://www.instagram.com/p/DUE2sxBEwd8/',
+  day5: 'https://www.instagram.com/reel/DUIe-gKkxp1/'
+};
+ 
+const CHECKLIST_ITEMS = [
+  { id: 1, title: '餓得快', desc: '剛吃飽沒多久又想找零食，渴望麵包甜點。' },
+  { id: 2, title: '游泳圈', desc: '四肢不算胖，但肚子那一圈怎麼樣都消不掉。' },
+  { id: 3, title: '吃飽睏', desc: '午餐後眼皮重得張不開，精神無法集中。' },
+  { id: 4, title: '皮膚變化', desc: '脖子後面、腋下出現洗不掉的黑色素沈澱（黑色棘皮症），或是長出小肉芽。' }
+];
+ 
+const ACTION_TIPS = [
+  { title:'每餐加入蔬菜', reelKey:'day1' },
+  { title:'每餐加入蛋白質', reelKey:'day2' },
+  { title:'我的五口順序法', reelKey:'day3' },
+  { title:'餐後活動', reelKey:'day4' },
+  { title:'穩糖幫手蘋果醋', reelKey:'day5' }
+];
+ 
+/* ---------------- Instagram embed ---------------- */
+let embedScriptPromise = null;
+function loadInstagramEmbedScript() {
+  if (window.instgrm) return Promise.resolve();
+  if (embedScriptPromise) return embedScriptPromise;
+  embedScriptPromise = new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = 'https://www.instagram.com/embed.js';
+    script.async = true;
+    script.onload = () => resolve();
+    document.body.appendChild(script);
+  });
+  return embedScriptPromise;
+}
+function cleanPermalink(url) { return url.split('?')[0]; }
+function mountEmbed(containerId, url) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const permalink = cleanPermalink(url);
+  el.innerHTML = `
+    <div style="border:1px solid rgba(22,24,28,0.12);padding:28px 20px;text-align:center;max-width:400px;width:100%;margin:0 auto;">
+      <blockquote class="instagram-media" data-instgrm-permalink="${permalink}" data-instgrm-version="14"
+        style="background:#FFF; border:0; margin:0 auto; max-width:400px; min-width:280px; width:100%;">
+      </blockquote>
+      <a href="${permalink}" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex;align-items:center;gap:8px;margin-top:4px;color:#e76f62;font-weight:700;text-decoration:none;font-size:15px;">
+        ▶ 點此在 Instagram 上觀看
+      </a>
+    </div>`;
+}
+function mountAllEmbeds() {
+  Object.keys(REELS).forEach(key => mountEmbed('embed-' + key, REELS[key]));
+  loadInstagramEmbedScript().then(() => requestAnimationFrame(() => window.instgrm && window.instgrm.Embeds.process()));
+}
+ 
+/* ---------------- checklist (self-check, kept interactive) ---------------- */
+let checklistChecked = [];
+function getChecklistResult() {
+  const n = checklistChecked.length;
+  if (n === 0) return { title:"恭喜你！", desc:"代謝很健康，繼續保持。" };
+  if (n <= 2) return { title:"警訊！", desc:"你的胰島素已經開始不聽話了。" };
+  return { title:"危險區！", desc:"可能已有明顯「胰島素阻抗」，這份攻略為你而生。" };
+}
+function renderChecklist() {
+  document.getElementById('checklistItems').innerHTML = CHECKLIST_ITEMS.map((item, i) => {
+    const active = checklistChecked.includes(item.id);
+    return `
+    <div onclick="toggleChecklist(${item.id})" class="flex items-start gap-4 py-4 cursor-pointer ${i>0 ? 'border-t border-ink/10' : ''}">
+      <div class="mt-1 shrink-0 w-5 h-5 border-2 flex items-center justify-center ${active ? 'bg-ink border-ink' : 'border-ink/30'}">
+        ${active ? '<span style="color:white;font-size:12px;line-height:1;">✓</span>' : ''}
       </div>
-      <div class="card-arrow">→</div>
-    </div>
-  </a>
-
-  <a class="card tint" href="https://portaly.cc/rerepharm/product/8NT2TRKAObnDYgxG2dVj" target="_blank" rel="noopener">
-    <div class="card-row">
-      <div class="card-icon">📓</div>
-      <div class="card-body">
-        <p class="card-title">控糖減重筆記</p>
-        <p class="card-sub">完整整理版，多囊女生的實戰方法，NT.680</p>
+      <div class="flex-1">
+        <div class="font-bold text-ink text-base mb-1">${item.title}</div>
+        <p class="text-sm text-inksoft leading-relaxed">${item.desc}</p>
       </div>
-      <div class="card-arrow">→</div>
-    </div>
-  </a>
-
-  <div class="section-label">關於產品</div>
-
-  <a class="card tint" href="https://line.me/ti/g2/c-YubtMzsvTXouiCVqN7JCqhOqN0V7FLKrpb9w?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">
-    <div class="card-row">
-      <div class="card-icon">🍎</div>
-      <div class="card-body">
-        <p class="card-title">蘋果醋肌醇粉｜即將推出</p>
-        <p class="card-sub">給多囊女生的賀爾蒙調理配方，搶先了解</p>
-      </div>
-      <div class="card-arrow">→</div>
-    </div>
-  </a>
-
-  <a class="card" href="https://www.rereshop.tw" target="_blank" rel="noopener">
-    <div class="card-row">
-      <div class="card-icon">🛍️</div>
-      <div class="card-body">
-        <p class="card-title">官方商店</p>
-        <p class="card-sub">平穩N醋・其他選品</p>
-      </div>
-      <div class="card-arrow">→</div>
-    </div>
-  </a>
-
-  <div class="footer">
-    <p>@pcos.rere.pharm ｜ <a href="#">rereshop.tw</a></p>
-  </div>
-
-</div>
+    </div>`;
+  }).join('');
+  const r = getChecklistResult();
+  document.getElementById('checklistResult').innerHTML = `
+    <div class="border-l-2 border-brandred pl-4">
+      <h3 class="font-serif font-black text-xl text-ink mb-2">${r.title}</h3>
+      <p class="text-base text-inksoft">${r.desc}</p>
+    </div>`;
+}
+function toggleChecklist(id) {
+  checklistChecked = checklistChecked.includes(id) ? checklistChecked.filter(i => i !== id) : [...checklistChecked, id];
+  renderChecklist();
+}
+ 
+/* ---------------- action tips ---------------- */
+function renderActionTips() {
+  document.getElementById('actionTips').innerHTML = ACTION_TIPS.map((t,i) => `
+    <div class="${i>0 ? 'border-t border-ink/10 pt-8 mt-8' : ''}">
+      <h3 class="font-serif font-black text-lg text-ink mb-4">Day${i+1}．${t.title}</h3>
+      <div id="embed-${t.reelKey}"></div>
+    </div>`).join('');
+}
+ 
+/* ---------------- init ---------------- */
+renderChecklist();
+renderActionTips();
+mountAllEmbeds();
+</script>
 </body>
 </html>
+ 
